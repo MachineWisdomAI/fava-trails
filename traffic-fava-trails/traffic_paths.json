@@ -6,6 +6,24 @@
     "uniques": 4
   },
   {
+    "path": "/MachineWisdomAI/fava-trails/blob/main/CHANGELOG.md",
+    "title": "/blob/main/CHANGELOG.md",
+    "count": 2,
+    "uniques": 2
+  },
+  {
+    "path": "/MachineWisdomAI/fava-trails/blob/main/src/fava_trails/protocols/secom/README.md",
+    "title": "/blob/main/src/fava_trails/protocols/secom/README.md",
+    "count": 2,
+    "uniques": 2
+  },
+  {
+    "path": "/MachineWisdomAI/fava-trails/issues",
+    "title": "/issues",
+    "count": 2,
+    "uniques": 2
+  },
+  {
     "path": "/MachineWisdomAI/fava-trails/actions",
     "title": "/actions",
     "count": 1,
@@ -38,24 +56,6 @@
   {
     "path": "/MachineWisdomAI/fava-trails/blob/aff22ae2eb3b0b032fa7c75c9a4d9afadf742dd8/docs/retrieval-baseline.md",
     "title": "/blob/aff22ae2eb3b0b032fa7c75c9a4d9afadf742dd8/docs/retrieval-baseline.md",
-    "count": 1,
-    "uniques": 1
-  },
-  {
-    "path": "/MachineWisdomAI/fava-trails/blob/aff22ae2eb3b0b032fa7c75c9a4d9afadf742dd8/src/fava_trails/governance.py",
-    "title": "/blob/aff22ae2eb3b0b032fa7c75c9a4d9afadf742dd8/src/fava_trails/governance.py",
-    "count": 1,
-    "uniques": 1
-  },
-  {
-    "path": "/MachineWisdomAI/fava-trails/blob/main/AGENTS_SETUP_INSTRUCTIONS.md",
-    "title": "/blob/main/AGENTS_SETUP_INSTRUCTIONS.md",
-    "count": 1,
-    "uniques": 1
-  },
-  {
-    "path": "/MachineWisdomAI/fava-trails/blob/main/AGENTS_USAGE_INSTRUCTIONS.md",
-    "title": "/blob/main/AGENTS_USAGE_INSTRUCTIONS.md",
     "count": 1,
     "uniques": 1
   }
