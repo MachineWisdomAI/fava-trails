@@ -18,18 +18,6 @@
     "uniques": 2
   },
   {
-    "path": "/MachineWisdomAI/fava-trails/issues",
-    "title": "/issues",
-    "count": 2,
-    "uniques": 2
-  },
-  {
-    "path": "/MachineWisdomAI/fava-trails/actions",
-    "title": "/actions",
-    "count": 1,
-    "uniques": 1
-  },
-  {
     "path": "/MachineWisdomAI/fava-trails/actions/workflows/dependabot/update-graph",
     "title": "/actions/workflows/dependabot/update-graph",
     "count": 1,
@@ -38,6 +26,12 @@
   {
     "path": "/MachineWisdomAI/fava-trails/actions/workflows/test.yml",
     "title": "/actions/workflows/test.yml",
+    "count": 1,
+    "uniques": 1
+  },
+  {
+    "path": "/MachineWisdomAI/fava-trails/blob/HEAD/docs/runtime-and-upgrade.md",
+    "title": "/blob/HEAD/docs/runtime-and-upgrade.md",
     "count": 1,
     "uniques": 1
   },
@@ -56,6 +50,12 @@
   {
     "path": "/MachineWisdomAI/fava-trails/blob/aff22ae2eb3b0b032fa7c75c9a4d9afadf742dd8/docs/retrieval-baseline.md",
     "title": "/blob/aff22ae2eb3b0b032fa7c75c9a4d9afadf742dd8/docs/retrieval-baseline.md",
+    "count": 1,
+    "uniques": 1
+  },
+  {
+    "path": "/MachineWisdomAI/fava-trails/blob/aff22ae2eb3b0b032fa7c75c9a4d9afadf742dd8/src/fava_trails/governance.py",
+    "title": "/blob/aff22ae2eb3b0b032fa7c75c9a4d9afadf742dd8/src/fava_trails/governance.py",
     "count": 1,
     "uniques": 1
   }
