@@ -1,16 +1,11 @@
 [
   {
-    "referrer": "news.ycombinator.com",
-    "count": 3,
-    "uniques": 2
-  },
-  {
     "referrer": "fava-trails.org",
     "count": 1,
     "uniques": 1
   },
   {
-    "referrer": "github.com",
+    "referrer": "news.ycombinator.com",
     "count": 1,
     "uniques": 1
   }
