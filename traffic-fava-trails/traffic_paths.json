@@ -18,12 +18,6 @@
     "uniques": 2
   },
   {
-    "path": "/MachineWisdomAI/fava-trails/actions/workflows/dependabot/update-graph",
-    "title": "/actions/workflows/dependabot/update-graph",
-    "count": 1,
-    "uniques": 1
-  },
-  {
     "path": "/MachineWisdomAI/fava-trails/actions/workflows/test.yml",
     "title": "/actions/workflows/test.yml",
     "count": 1,
@@ -56,6 +50,12 @@
   {
     "path": "/MachineWisdomAI/fava-trails/blob/aff22ae2eb3b0b032fa7c75c9a4d9afadf742dd8/src/fava_trails/governance.py",
     "title": "/blob/aff22ae2eb3b0b032fa7c75c9a4d9afadf742dd8/src/fava_trails/governance.py",
+    "count": 1,
+    "uniques": 1
+  },
+  {
+    "path": "/MachineWisdomAI/fava-trails/blob/main/AGENTS_SETUP_INSTRUCTIONS.md",
+    "title": "/blob/main/AGENTS_SETUP_INSTRUCTIONS.md",
     "count": 1,
     "uniques": 1
   }
