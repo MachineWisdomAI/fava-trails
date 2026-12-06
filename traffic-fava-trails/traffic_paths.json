@@ -2,8 +2,20 @@
   {
     "path": "/MachineWisdomAI/fava-trails",
     "title": "Overview",
-    "count": 4,
-    "uniques": 4
+    "count": 5,
+    "uniques": 5
+  },
+  {
+    "path": "/MachineWisdomAI/fava-trails/blob/main/CHANGELOG.md",
+    "title": "/blob/main/CHANGELOG.md",
+    "count": 2,
+    "uniques": 2
+  },
+  {
+    "path": "/MachineWisdomAI/fava-trails/pull/111",
+    "title": "/pull/111",
+    "count": 2,
+    "uniques": 2
   },
   {
     "path": "/MachineWisdomAI/fava-trails/actions/runs/45903509092",
@@ -44,18 +56,6 @@
   {
     "path": "/MachineWisdomAI/fava-trails/blob/aff22ae2eb3b0b032fa7c75c9a4d9afadf742dd8/docs/governed-recall.md",
     "title": "/blob/aff22ae2eb3b0b032fa7c75c9a4d9afadf742dd8/docs/governed-recall.md",
-    "count": 1,
-    "uniques": 1
-  },
-  {
-    "path": "/MachineWisdomAI/fava-trails/blob/aff22ae2eb3b0b032fa7c75c9a4d9afadf742dd8/docs/retrieval-baseline.md",
-    "title": "/blob/aff22ae2eb3b0b032fa7c75c9a4d9afadf742dd8/docs/retrieval-baseline.md",
-    "count": 1,
-    "uniques": 1
-  },
-  {
-    "path": "/MachineWisdomAI/fava-trails/blob/aff22ae2eb3b0b032fa7c75c9a4d9afadf742dd8/src/fava_trails/governance.py",
-    "title": "/blob/aff22ae2eb3b0b032fa7c75c9a4d9afadf742dd8/src/fava_trails/governance.py",
     "count": 1,
     "uniques": 1
   }
