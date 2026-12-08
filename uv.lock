@@ -495,7 +495,7 @@ wheels = [
 
 [[package]]
 name = "fava-trails"
-version = "0.9.5"
+version = "0.9.5rc1"
 source = { editable = "." }
 dependencies = [
     { name = "any-llm-sdk" },
