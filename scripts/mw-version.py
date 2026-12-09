@@ -120,10 +120,23 @@ increment only when the PR body has a line exactly `Release-Channel: rc-same-bas
 metadata-only: after stripping the configured version values, every changed path
 must be a non-release path (documentation, tests, CI, version scripts); any
 remaining product difference from the base is rejected. It needs a stable
-baseline, is mutually exclusive with `Release-Channel: rc`, is ignored by the
-promotion title, and never writes a tag, release, or publication. Tag the merged
-main tip as `v0.9.3rc1`; the same version is later promoted by the exact
-promotion title (`0.9.3rc1` becomes `0.9.3`) with no base increment.
+baseline, is mutually exclusive with `Release-Channel: rc` and
+`Release-Channel: rc-successor`, is ignored by the promotion title, and never
+writes a tag, release, or publication. Tag the merged main tip as `v0.9.3rc1`;
+the same version is later promoted by the exact promotion title (`0.9.3rc1`
+becomes `0.9.3`) with no base increment.
+
+An existing rc baseline advances only its counter when the PR body has a line
+exactly `Release-Channel: rc-successor`: `0.9.5-rc.1` becomes `0.9.5-rc.2`
+(`0.9.5rc2` in Python metadata). The semantic base does not change. The case is
+metadata-only, with the same non-release-path rule as `rc-same-base`: any
+remaining product difference is rejected. It requires an rc channel whose
+counter is already at least 1. A stable baseline, a changed base, and any other
+prerelease channel are rejected. It is mutually exclusive with
+`Release-Channel: rc` and `Release-Channel: rc-same-base`, and it conflicts with
+the promotion title instead of promoting or incrementing. It never writes a
+tag, release, or publication. The prior candidate tag stays immutable; tag the
+merged main tip as `v0.9.5rc2`.
 
 For a new versioned component, run the toolkit bootstrap again or run
 `python3 scripts/mw-version.py enroll --repo PATH --unit COMPONENT_PATH` from an
@@ -135,6 +148,7 @@ POINTER = '\n## Version updates\n\nFollow [the version policy](docs/version-poli
 
 START_RC_MARKER = re.compile(r"^Release-Channel: rc[ \t]*$", re.MULTILINE)
 SAME_BASE_RC_MARKER = re.compile(r"^Release-Channel: rc-same-base[ \t]*$", re.MULTILINE)
+SUCCESSOR_RC_MARKER = re.compile(r"^Release-Channel: rc-successor[ \t]*$", re.MULTILINE)
 
 
 class PolicyError(ValueError):
@@ -211,6 +225,18 @@ def date_pre(pre: str | None) -> dt.date | None:
         except ValueError as e:
             raise PolicyError(f"invalid prerelease date: {pre}") from e
     return None
+
+
+def successive_target(version: tuple) -> tuple:
+    major, minor, patch, pre, _build = version
+    if not pre:
+        raise PolicyError(
+            "a successive release candidate requires an existing rc baseline; the baseline is stable"
+        )
+    match = re.fullmatch(r"rc\.([1-9][0-9]*)", pre)
+    if not match:
+        raise PolicyError(f"unsupported prerelease channel for a successive release candidate: {pre}")
+    return major, minor, patch, f"rc.{int(match.group(1)) + 1}", None
 
 
 def advance(version: tuple, level: int, date: dt.date, start_rc: bool = False) -> tuple:
@@ -393,10 +419,15 @@ def evaluate(root: Path, args) -> list[tuple[Path, str]]:
     commits = git(root, "log", "--format=%B%x00", base + "..HEAD").split("\0")
     level = intent(title, body, [c.strip() for c in commits if c.strip()])
     promote = title == "chore(release): promote version"
+    raw_successor = bool(SUCCESSOR_RC_MARKER.search(body))
+    if raw_successor and promote:
+        raise PolicyError("a successive release candidate conflicts with promotion")
     start_rc = bool(START_RC_MARKER.search(body)) and not promote
     same_base = bool(SAME_BASE_RC_MARKER.search(body)) and not promote
-    if start_rc and same_base:
-        raise PolicyError("Release-Channel markers rc and rc-same-base are mutually exclusive")
+    successor = raw_successor and not promote
+    active = [name for name, on in (("rc", start_rc), ("rc-same-base", same_base), ("rc-successor", successor)) if on]
+    if len(active) > 1:
+        raise PolicyError("Release-Channel markers rc, rc-same-base, and rc-successor are mutually exclusive")
     raw_changes = set(git(root, "diff", "--name-only", "--no-renames", base).splitlines())
     raw_changes.update(git(root, "ls-files", "--others", "--exclude-standard").splitlines())
     changes = {p for p in raw_changes if not any(fnmatch.fnmatchcase(p, pat) for pat in config.get("exclude_paths", []))}
@@ -414,6 +445,11 @@ def evaluate(root: Path, args) -> list[tuple[Path, str]]:
         # real difference from the base: the candidate must carry the base's exact product bytes.
         raise PolicyError(
             "a same-base release candidate may change configured version values only; "
+            "product changes: " + ", ".join(sorted(changes))
+        )
+    if successor and changes:
+        raise PolicyError(
+            "a successive release candidate may change configured version values only; "
             "product changes: " + ", ".join(sorted(changes))
         )
     all_patterns = [p for u in units for p in u["paths"]]
@@ -455,6 +491,10 @@ def evaluate(root: Path, args) -> list[tuple[Path, str]]:
                 # Same base, no increment: 0.9.3 becomes 0.9.3-rc.1 (0.9.3rc1 in Python metadata).
                 affected = True
                 target = (*baseline[:3], "rc.1", None)
+            elif successor:
+                # Counter only: 0.9.5-rc.1 becomes 0.9.5-rc.2. The semantic base stays put.
+                affected = True
+                target = successive_target(baseline)
             elif affected:
                 if promote:
                     if not baseline[3]:

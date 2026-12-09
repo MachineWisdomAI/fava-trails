@@ -64,10 +64,23 @@ increment only when the PR body has a line exactly `Release-Channel: rc-same-bas
 metadata-only: after stripping the configured version values, every changed path
 must be a non-release path (documentation, tests, CI, version scripts); any
 remaining product difference from the base is rejected. It needs a stable
-baseline, is mutually exclusive with `Release-Channel: rc`, is ignored by the
-promotion title, and never writes a tag, release, or publication. Tag the merged
-main tip as `v0.9.3rc1`; the same version is later promoted by the exact
-promotion title (`0.9.3rc1` becomes `0.9.3`) with no base increment.
+baseline, is mutually exclusive with `Release-Channel: rc` and
+`Release-Channel: rc-successor`, is ignored by the promotion title, and never
+writes a tag, release, or publication. Tag the merged main tip as `v0.9.3rc1`;
+the same version is later promoted by the exact promotion title (`0.9.3rc1`
+becomes `0.9.3`) with no base increment.
+
+An existing rc baseline advances only its counter when the PR body has a line
+exactly `Release-Channel: rc-successor`: `0.9.5-rc.1` becomes `0.9.5-rc.2`
+(`0.9.5rc2` in Python metadata). The semantic base does not change. The case is
+metadata-only, with the same non-release-path rule as `rc-same-base`: any
+remaining product difference is rejected. It requires an rc channel whose
+counter is already at least 1. A stable baseline, a changed base, and any other
+prerelease channel are rejected. It is mutually exclusive with
+`Release-Channel: rc` and `Release-Channel: rc-same-base`, and it conflicts with
+the promotion title instead of promoting or incrementing. It never writes a
+tag, release, or publication. The prior candidate tag stays immutable; tag the
+merged main tip as `v0.9.5rc2`.
 
 To prove the candidate artifacts, run
 `python3 scripts/check-rc-artifact-identity.py --base-ref REF`. It builds the base
