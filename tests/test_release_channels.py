@@ -477,6 +477,156 @@ def test_candidate_then_promotion_and_next_change_keep_normal_semantics(tmp_path
     assert _mirror_versions(repo) == {"0.9.4rc1"}
 
 
+# --- local version policy: successive release candidate (metadata only) -------
+
+SUCCESSOR = "Prepares the next candidate for the same product base.\n\nRelease-Channel: rc-successor\n"
+SUCCESSOR_TITLE = "chore(release): prepare successive release candidate"
+
+
+def test_successor_advances_counter_only(tmp_path):
+    repo = _make_candidate_repo(tmp_path, "0.9.5rc1")
+    r = _run(repo, "update", SUCCESSOR_TITLE, SUCCESSOR)
+    assert r.returncode == 0, r.stderr
+    assert "0.9.5-rc.1 -> 0.9.5-rc.2" in r.stdout
+    assert "0.9.6" not in r.stdout
+    assert _mirror_versions(repo) == {"0.9.5rc2"}
+    assert 'name = "dep"\nversion = "1.0.0"' in (repo / "uv.lock").read_text()
+    assert _run(repo, "check", SUCCESSOR_TITLE, SUCCESSOR).returncode == 0
+    # The base commit stays rc1, so a second run does not accumulate to rc3.
+    _run(repo, "update", SUCCESSOR_TITLE, SUCCESSOR)
+    assert _mirror_versions(repo) == {"0.9.5rc2"}
+
+
+def test_successor_advances_a_multi_digit_counter(tmp_path):
+    repo = _make_candidate_repo(tmp_path, "0.9.5rc9")
+    r = _run(repo, "update", SUCCESSOR_TITLE, SUCCESSOR)
+    assert r.returncode == 0, r.stderr
+    assert _mirror_versions(repo) == {"0.9.5rc10"}
+
+
+def test_successor_changes_only_version_values(tmp_path):
+    repo = _make_candidate_repo(tmp_path, "0.9.5rc1")
+    assert _run(repo, "update", SUCCESSOR_TITLE, SUCCESSOR).returncode == 0
+    changed = set(_git(repo, "diff", "--name-only").splitlines())
+    assert changed == {"pyproject.toml", "uv.lock", "src/pkg/__init__.py"}
+    diff = _git(repo, "diff", "-U0").splitlines()
+    removed = [ln for ln in diff if ln.startswith("-") and not ln.startswith("---")]
+    added = [ln for ln in diff if ln.startswith("+") and not ln.startswith("+++")]
+    assert len(removed) == len(added) == 3
+    assert all("0.9.5rc1" in ln for ln in removed) and all("0.9.5rc2" in ln for ln in added)
+
+
+@pytest.mark.parametrize(
+    "path,content",
+    [
+        ("src/pkg/core.py", "VALUE = 2\n"),
+        ("src/pkg/new.py", "VALUE = 3\n"),
+        ("change.txt", "x\n"),
+        ("src/pkg/__init__.py", '__version__ = "0.9.5rc1"\nVALUE = 2\n'),
+    ],
+)
+def test_successor_rejects_product_change(tmp_path, path, content):
+    repo = _make_candidate_repo(tmp_path, "0.9.5rc1")
+    (repo / path).write_text(content)
+    for command in ("update", "check"):
+        r = _run(repo, command, SUCCESSOR_TITLE, SUCCESSOR)
+        assert r.returncode == 1, (command, r.stdout)
+        assert "version values only" in r.stderr and path in r.stderr
+    assert _mirror_versions(repo) == {"0.9.5rc1"}
+    assert "0.9.6" not in (repo / "pyproject.toml").read_text()
+
+
+def test_successor_rejects_product_change_committed_on_the_branch(tmp_path):
+    repo = _make_candidate_repo(tmp_path, "0.9.5rc1")
+    (repo / "src" / "pkg" / "core.py").write_text("VALUE = 2\n")
+    _git(repo, "commit", "-qam", "fix: change behavior")
+    r = _run(repo, "update", SUCCESSOR_TITLE, SUCCESSOR)
+    assert r.returncode == 1 and "version values only" in r.stderr
+    assert "0.9.6" not in r.stdout
+
+
+def test_successor_allows_non_release_paths(tmp_path):
+    repo = _make_candidate_repo(tmp_path, "0.9.5rc1")
+    (repo / "docs" / "note.md").write_text("candidate evidence\n")
+    (repo / "tests" / "test_x.py").write_text("def test_x():\n    pass\n")
+    (repo / "scripts" / "check-something.py").write_text("print('ok')\n")
+    r = _run(repo, "update", SUCCESSOR_TITLE, SUCCESSOR)
+    assert r.returncode == 0, r.stderr
+    assert _mirror_versions(repo) == {"0.9.5rc2"}
+    assert _run(repo, "check", SUCCESSOR_TITLE, SUCCESSOR).returncode == 0
+
+
+def test_successor_check_rejects_base_changes(tmp_path):
+    repo = _make_candidate_repo(tmp_path, "0.9.5rc1")
+    r = _run(repo, "check", SUCCESSOR_TITLE, SUCCESSOR)
+    assert r.returncode == 1 and "expected 0.9.5rc2" in r.stderr
+    for wrong in ("0.9.6rc2", "0.9.6rc1", "0.10.0rc1", "1.0.0rc2", "0.9.4rc2", "0.9.5rc3", "0.9.5"):
+        _git(repo, "checkout", "--", ".")
+        (repo / "pyproject.toml").write_text(f'[project]\nname = "x"\nversion = "{wrong}"\n')
+        r = _run(repo, "check", SUCCESSOR_TITLE, SUCCESSOR)
+        assert r.returncode == 1 and "expected 0.9.5rc2" in r.stderr, wrong
+        assert "0.9.5-rc.1 -> 0.9.5-rc.2" in r.stdout
+        assert "-> 0.9.6" not in r.stdout and "-> 0.10.0" not in r.stdout and "-> 1.0.0" not in r.stdout
+
+
+@pytest.mark.parametrize(
+    "version,reason",
+    [
+        ("0.9.5", "existing rc baseline"),
+        ("0.9.5a1", "unsupported prerelease channel"),
+        ("0.9.5b2", "unsupported prerelease channel"),
+        ("0.9.5-2026.12.9", "unsupported prerelease channel"),
+        ("0.9.5-dev.1", "unsupported prerelease channel"),
+        ("0.9.5-rc", "unsupported prerelease channel"),
+        ("0.9.5rc0", "unsupported prerelease channel"),
+    ],
+)
+def test_successor_rejects_malformed_or_unsupported_channels(tmp_path, version, reason):
+    repo = _make_candidate_repo(tmp_path, version)
+    r = _run(repo, "update", SUCCESSOR_TITLE, SUCCESSOR)
+    assert r.returncode == 1, r.stdout
+    assert reason in r.stderr
+    assert _mirror_versions(repo) == {version}
+
+
+def test_successor_marker_must_be_exact_line(tmp_path):
+    repo = _make_candidate_repo(tmp_path, "0.9.5rc1")
+    for body in (
+        "Release-Channel: rc-successor2\n",
+        "release-channel: rc-successor\n",
+        "see Release-Channel: rc-successor here\n",
+        "Release-Channel: rc-success\n",
+        "Release-Channel: successive-rc\n",
+    ):
+        r = _run(repo, "update", "chore: x", body)
+        assert r.returncode == 0, (body, r.stderr)
+        assert _mirror_versions(repo) == {"0.9.5rc1"}, body
+        _git(repo, "checkout", "--", ".")
+
+
+def test_successor_conflicts_with_promotion(tmp_path):
+    repo = _make_candidate_repo(tmp_path, "0.9.5rc1")
+    r = _run(repo, "update", "chore(release): promote version", SUCCESSOR)
+    assert r.returncode == 1 and "conflicts with promotion" in r.stderr
+    assert _mirror_versions(repo) == {"0.9.5rc1"}
+    # Promotion without the successor marker still strips only the suffix.
+    assert _run(repo, "update", "chore(release): promote version").returncode == 0
+    assert _mirror_versions(repo) == {"0.9.5"}
+
+
+def test_successor_is_mutually_exclusive_with_other_markers(tmp_path):
+    stable = _make_candidate_repo(tmp_path, "0.9.5")
+    for extra in ("Release-Channel: rc\n", "Release-Channel: rc-same-base\n"):
+        r = _run(stable, "update", SUCCESSOR_TITLE, SUCCESSOR + extra)
+        assert r.returncode == 1 and "mutually exclusive" in r.stderr, extra
+        assert _mirror_versions(stable) == {"0.9.5"}
+        _git(stable, "checkout", "--", ".")
+    prerelease = _make_candidate_repo(tmp_path / "rc", "0.9.5rc1")
+    r = _run(prerelease, "update", SUCCESSOR_TITLE, SUCCESSOR + "Release-Channel: rc-same-base\n")
+    assert r.returncode == 1 and "mutually exclusive" in r.stderr
+    assert _mirror_versions(prerelease) == {"0.9.5rc1"}
+
+
 # --- candidate wheel/sdist identity against the base ---------------------------
 
 identity = _load("rc_identity", "check-rc-artifact-identity.py")
