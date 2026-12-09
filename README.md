@@ -12,6 +12,8 @@ FAVA Trails helps agents share reviewed decisions across sessions and environmen
 
 [Evaluate](#fit-and-limits) · [Install](#install) · [Operate](#operating-fava-trails) · [Contribute](#contributing) · [Release history](CHANGELOG.md) · [Product website](https://fava-trails.org/) · [Machine Wisdom AI's engineering writing](https://machine-wisdom.ai/writing/)
 
+[![FAVA Trails MCP server on MCP Rush](https://mcprush.com/badge/fava-trails-mcp/card.svg)](https://mcprush.com/to/fava-trails-mcp?ref=badge)
+
 ## Why we built FAVA Trails
 
 An observation from one agent can become an assumption for the next. Machine Wisdom AI built FAVA Trails to give that transition an explicit review boundary: saving a thought does not make it accepted knowledge, and an approved correction preserves the record it replaces. The result is a shared history that agents can query and operators can inspect.
