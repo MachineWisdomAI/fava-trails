@@ -1348,6 +1348,11 @@
       "uniques": 0
     },
     {
+      "timestamp": "2026-11-27T00:00:00Z",
+      "count": 3,
+      "uniques": 3
+    },
+    {
       "timestamp": "2026-11-25T00:00:00Z",
       "count": 5,
       "uniques": 2
@@ -1356,11 +1361,6 @@
       "timestamp": "2026-11-26T00:00:00Z",
       "count": 0,
       "uniques": 0
-    },
-    {
-      "timestamp": "2026-11-27T00:00:00Z",
-      "count": 3,
-      "uniques": 3
     },
     {
       "timestamp": "2026-11-28T00:00:00Z",
