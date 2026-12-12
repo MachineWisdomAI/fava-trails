@@ -2,14 +2,8 @@
   {
     "path": "/MachineWisdomAI/fava-trails",
     "title": "Overview",
-    "count": 8,
-    "uniques": 8
-  },
-  {
-    "path": "/MachineWisdomAI/fava-trails/blob/main/CHANGELOG.md",
-    "title": "/blob/main/CHANGELOG.md",
-    "count": 2,
-    "uniques": 2
+    "count": 9,
+    "uniques": 9
   },
   {
     "path": "/MachineWisdomAI/fava-trails/pull/111",
@@ -24,8 +18,26 @@
     "uniques": 1
   },
   {
+    "path": "/MachineWisdomAI/fava-trails/actions",
+    "title": "/actions",
+    "count": 1,
+    "uniques": 1
+  },
+  {
+    "path": "/MachineWisdomAI/fava-trails/actions/runs/27089813125",
+    "title": "/actions/runs/27089813125",
+    "count": 1,
+    "uniques": 1
+  },
+  {
     "path": "/MachineWisdomAI/fava-trails/actions/runs/27137334535",
     "title": "/actions/runs/27137334535",
+    "count": 1,
+    "uniques": 1
+  },
+  {
+    "path": "/MachineWisdomAI/fava-trails/actions/runs/27273288569/workflow",
+    "title": "/actions/runs/27273288569/workflow",
     "count": 1,
     "uniques": 1
   },
@@ -44,18 +56,6 @@
   {
     "path": "/MachineWisdomAI/fava-trails/blob/HEAD/docs/runtime-and-upgrade.md",
     "title": "/blob/HEAD/docs/runtime-and-upgrade.md",
-    "count": 1,
-    "uniques": 1
-  },
-  {
-    "path": "/MachineWisdomAI/fava-trails/blob/main/AGENTS.md",
-    "title": "/blob/main/AGENTS.md",
-    "count": 1,
-    "uniques": 1
-  },
-  {
-    "path": "/MachineWisdomAI/fava-trails/blob/main/CONTRIBUTING.md",
-    "title": "/blob/main/CONTRIBUTING.md",
     "count": 1,
     "uniques": 1
   }
