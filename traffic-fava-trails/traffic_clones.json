@@ -1373,9 +1373,9 @@
       "uniques": 37
     },
     {
-      "timestamp": "2026-12-01T00:00:00Z",
-      "count": 10,
-      "uniques": 7
+      "timestamp": "2026-12-02T00:00:00Z",
+      "count": 33,
+      "uniques": 13
     },
     {
       "timestamp": "2026-11-30T00:00:00Z",
@@ -1383,9 +1383,9 @@
       "uniques": 13
     },
     {
-      "timestamp": "2026-12-02T00:00:00Z",
-      "count": 33,
-      "uniques": 13
+      "timestamp": "2026-12-01T00:00:00Z",
+      "count": 10,
+      "uniques": 7
     },
     {
       "timestamp": "2026-12-03T00:00:00Z",
