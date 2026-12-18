@@ -1,5 +1,10 @@
 [
   {
+    "referrer": "DuckDuckGo",
+    "count": 1,
+    "uniques": 1
+  },
+  {
     "referrer": "news.ycombinator.com",
     "count": 1,
     "uniques": 1
