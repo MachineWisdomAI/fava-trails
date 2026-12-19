@@ -2,8 +2,8 @@
   {
     "path": "/MachineWisdomAI/fava-trails",
     "title": "Overview",
-    "count": 7,
-    "uniques": 7
+    "count": 8,
+    "uniques": 8
   },
   {
     "path": "/MachineWisdomAI/fava-trails/actions",
@@ -30,20 +30,8 @@
     "uniques": 1
   },
   {
-    "path": "/MachineWisdomAI/fava-trails/actions/runs/27137334535",
-    "title": "/actions/runs/27137334535",
-    "count": 1,
-    "uniques": 1
-  },
-  {
     "path": "/MachineWisdomAI/fava-trails/actions/runs/27273288569/workflow",
     "title": "/actions/runs/27273288569/workflow",
-    "count": 1,
-    "uniques": 1
-  },
-  {
-    "path": "/MachineWisdomAI/fava-trails/actions/runs/27413285726/workflow",
-    "title": "/actions/runs/27413285726/workflow",
     "count": 1,
     "uniques": 1
   },
@@ -56,6 +44,18 @@
   {
     "path": "/MachineWisdomAI/fava-trails/actions/runs/48320118629",
     "title": "/actions/runs/48320118629",
+    "count": 1,
+    "uniques": 1
+  },
+  {
+    "path": "/MachineWisdomAI/fava-trails/blob/main/.env-example",
+    "title": "/blob/main/.env-example",
+    "count": 1,
+    "uniques": 1
+  },
+  {
+    "path": "/MachineWisdomAI/fava-trails/blob/main/AGENTS.md",
+    "title": "/blob/main/AGENTS.md",
     "count": 1,
     "uniques": 1
   }
