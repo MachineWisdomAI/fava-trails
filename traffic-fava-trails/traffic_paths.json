@@ -2,8 +2,8 @@
   {
     "path": "/MachineWisdomAI/fava-trails",
     "title": "Overview",
-    "count": 6,
-    "uniques": 6
+    "count": 4,
+    "uniques": 4
   },
   {
     "path": "/MachineWisdomAI/fava-trails/actions",
@@ -14,6 +14,12 @@
   {
     "path": "/MachineWisdomAI/fava-trails/blob/main/AGENTS_SETUP_INSTRUCTIONS.md",
     "title": "/blob/main/AGENTS_SETUP_INSTRUCTIONS.md",
+    "count": 2,
+    "uniques": 2
+  },
+  {
+    "path": "/MachineWisdomAI/fava-trails/blob/main/docs/fava_trails_faq.md",
+    "title": "/blob/main/docs/fava_trails_faq.md",
     "count": 2,
     "uniques": 2
   },
@@ -48,14 +54,8 @@
     "uniques": 1
   },
   {
-    "path": "/MachineWisdomAI/fava-trails/blob/main/AGENTS.md",
-    "title": "/blob/main/AGENTS.md",
-    "count": 1,
-    "uniques": 1
-  },
-  {
-    "path": "/MachineWisdomAI/fava-trails/blob/main/AGENTS_USAGE_INSTRUCTIONS.md",
-    "title": "/blob/main/AGENTS_USAGE_INSTRUCTIONS.md",
+    "path": "/MachineWisdomAI/fava-trails/blob/main/.gitignore",
+    "title": "/blob/main/.gitignore",
     "count": 1,
     "uniques": 1
   }
