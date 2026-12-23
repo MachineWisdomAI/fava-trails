@@ -48,14 +48,14 @@
     "uniques": 1
   },
   {
-    "path": "/MachineWisdomAI/fava-trails/blob/main/.env-example",
-    "title": "/blob/main/.env-example",
+    "path": "/MachineWisdomAI/fava-trails/actions/workflows/dependabot/update-graph",
+    "title": "/actions/workflows/dependabot/update-graph",
     "count": 1,
     "uniques": 1
   },
   {
-    "path": "/MachineWisdomAI/fava-trails/blob/main/.gitignore",
-    "title": "/blob/main/.gitignore",
+    "path": "/MachineWisdomAI/fava-trails/blob/main/.env-example",
+    "title": "/blob/main/.env-example",
     "count": 1,
     "uniques": 1
   }
