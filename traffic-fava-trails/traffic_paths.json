@@ -2,8 +2,8 @@
   {
     "path": "/MachineWisdomAI/fava-trails",
     "title": "Overview",
-    "count": 5,
-    "uniques": 5
+    "count": 4,
+    "uniques": 4
   },
   {
     "path": "/MachineWisdomAI/fava-trails/blob/main/docs/fava_trails_faq.md",
@@ -18,22 +18,10 @@
     "uniques": 2
   },
   {
-    "path": "/MachineWisdomAI/fava-trails/blob/main/AGENTS_SETUP_INSTRUCTIONS.md",
-    "title": "/blob/main/AGENTS_SETUP_INSTRUCTIONS.md",
+    "path": "/MachineWisdomAI/fava-trails/blob/main/CHANGELOG.md",
+    "title": "/blob/main/CHANGELOG.md",
     "count": 2,
     "uniques": 2
-  },
-  {
-    "path": "/MachineWisdomAI/fava-trails/actions/runs/27089813125",
-    "title": "/actions/runs/27089813125",
-    "count": 1,
-    "uniques": 1
-  },
-  {
-    "path": "/MachineWisdomAI/fava-trails/actions/runs/27273288569/workflow",
-    "title": "/actions/runs/27273288569/workflow",
-    "count": 1,
-    "uniques": 1
   },
   {
     "path": "/MachineWisdomAI/fava-trails/actions/runs/45903509092",
@@ -48,14 +36,26 @@
     "uniques": 1
   },
   {
-    "path": "/MachineWisdomAI/fava-trails/blob/main/.env-example",
-    "title": "/blob/main/.env-example",
+    "path": "/MachineWisdomAI/fava-trails/blob/main/.gitignore",
+    "title": "/blob/main/.gitignore",
     "count": 1,
     "uniques": 1
   },
   {
-    "path": "/MachineWisdomAI/fava-trails/blob/main/.gitignore",
-    "title": "/blob/main/.gitignore",
+    "path": "/MachineWisdomAI/fava-trails/blob/main/AGENTS_SETUP_INSTRUCTIONS.md",
+    "title": "/blob/main/AGENTS_SETUP_INSTRUCTIONS.md",
+    "count": 1,
+    "uniques": 1
+  },
+  {
+    "path": "/MachineWisdomAI/fava-trails/blob/main/AGENTS_USAGE_INSTRUCTIONS.md",
+    "title": "/blob/main/AGENTS_USAGE_INSTRUCTIONS.md",
+    "count": 1,
+    "uniques": 1
+  },
+  {
+    "path": "/MachineWisdomAI/fava-trails/blob/main/docs/secure-mcp-tunnel.md",
+    "title": "/blob/main/docs/secure-mcp-tunnel.md",
     "count": 1,
     "uniques": 1
   }
