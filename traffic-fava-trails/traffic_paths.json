@@ -2,20 +2,14 @@
   {
     "path": "/MachineWisdomAI/fava-trails",
     "title": "Overview",
-    "count": 4,
-    "uniques": 4
+    "count": 6,
+    "uniques": 6
   },
   {
     "path": "/MachineWisdomAI/fava-trails/blob/main/docs/fava_trails_faq.md",
     "title": "/blob/main/docs/fava_trails_faq.md",
     "count": 3,
     "uniques": 3
-  },
-  {
-    "path": "/MachineWisdomAI/fava-trails/blob/main/src/fava_trails/protocols/secom/README.md",
-    "title": "/blob/main/src/fava_trails/protocols/secom/README.md",
-    "count": 2,
-    "uniques": 2
   },
   {
     "path": "/MachineWisdomAI/fava-trails/actions/workflows/dependabot/update-graph",
@@ -56,6 +50,12 @@
   {
     "path": "/MachineWisdomAI/fava-trails/blob/main/AGENTS.md",
     "title": "/blob/main/AGENTS.md",
+    "count": 1,
+    "uniques": 1
+  },
+  {
+    "path": "/MachineWisdomAI/fava-trails/blob/main/AGENTS_SETUP_INSTRUCTIONS.md",
+    "title": "/blob/main/AGENTS_SETUP_INSTRUCTIONS.md",
     "count": 1,
     "uniques": 1
   }
